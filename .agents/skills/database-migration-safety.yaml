@@ -1,0 +1,71 @@
+---
+name: database-migration-safety
+description: |
+  Implement schema changes safely: correct ordering, registration in defaults.ts, foreign-key verification, data preservation, roundtrip tests, and rollback planning. Never run production migrations without explicit approval.
+---
+
+## Migration Requirements
+
+### File Format
+- One migration per file in `server/src/db/migrations/`
+- Filename format: `YYYYMMDD_HHMMSS_description.ts`
+- Do NOT edit previously applied migration files
+
+### Registration
+Migrations MUST be registered in `server/src/db/migrate/defaults.ts`:
+
+```yaml
+# In DEFAULT_MIGRATIONS array:
+{ filename: '20261120_000001_my_migration.ts', module: myMigration }
+```
+
+### Production Behavior
+- Server boot calls `runMigrationsSync()` using ONLY static `DEFAULT_MIGRATIONS` registry
+- CLI uses filesystem scan
+- unregistered migrations: silently never run in production
+
+### Order Matters
+- Foreign keys: parent table must exist first
+- Additive changes before NOT NULL constraints
+- Phase 4.5 migrations before Phase 5A (project_connectors → projects)
+
+### Verification Steps
+
+1. **Migration up**: `npm run db:migration:up`
+2. **Migration down**: `npm run db:migration:down`
+3. **Roundtrip test**: Verify `roundtrip.test.ts` passes
+4. **Foreign keys**: Check `pragma foreign_key_list(table_name)`
+5. **Index verification**: Confirm indexes exist and work
+6. **Data preservation**: Verify data survives roundtrip
+
+### ID Patterns
+
+```yaml
+projects.id:           'prj_' + 32 hex
+project_documents.id:  'doc_' + 32 hex  
+project_decisions.id:  'dec_' + 32 hex
+connectors.id:         'cnr_' + 32 hex
+security_audit.id:     INTEGER AUTOINCREMENT (like agent_versions)
+playground_conversations.id: INTEGER AUTOINCREMENT (existing)
+```
+
+### Data Backfill Example
+
+```sql
+-- Create default project for sole operator
+INSERT INTO projects (id, name, owner_user_id) 
+VALUES ('prj_default', 'Default Project', 1);
+
+-- Assign all existing conversations
+UPDATE playground_conversations 
+SET project_id = 'prj_default' 
+WHERE project_id IS NULL;
+```
+
+### Testing Commands
+
+```bash
+npm run db:migration:up
+npm run db:migration:down
+npm run test:migrations  # Tests roundtrip
+```

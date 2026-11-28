@@ -1,0 +1,62 @@
+# Create category folders
+New-Item -ItemType Directory -Path "C:\Users\patrick.carabuena\Desktop\Screenshots" -Force
+New-Item -ItemType Directory -Path "C:\Users\patrick.carabuena\Desktop\Work\Wyze" -Force
+New-Item -ItemType Directory -Path "C:\Users\patrick.carabuena\Desktop\Photos" -Force
+New-Item -ItemType Directory -Path "C:\Users\patrick.carabuena\Desktop\Documents" -Force
+New-Item -ItemType Directory -Path "C:\Users\patrick.carabuena\Desktop\Shortcuts" -Force
+
+# Move Screenshots (all "Screenshot *" files)
+Get-ChildItem "C:\Users\patrick.carabuena\Desktop\Screenshot *.png" | Move-Item -Destination "C:\Users\patrick.carabuena\Desktop\Screenshots\"
+
+# Move HEIC photos
+Get-ChildItem "C:\Users\patrick.carabuena\Desktop\IMG_*.HEIC" | Move-Item -Destination "C:\Users\patrick.carabuena\Desktop\Photos\"
+
+# Move HTML files
+Get-ChildItem "C:\Users\patrick.carabuena\Desktop\*.html" | Move-Item -Destination "C:\Users\patrick.carabuena\Desktop\Documents\"
+
+# Move shortcuts (.lnk files)
+Get-ChildItem "C:\Users\patrick.carabuena\Desktop\*.lnk" | Move-Item -Destination "C:\Users\patrick.carabuena\Desktop\Shortcuts\"
+
+# Move Wyze-related work files (PNGs that are not Screenshots)
+$wyzeFiles = @(
+    "Wyze-client-visit-April2026.png",
+    "dispute.png",
+    "NTE generator.png",
+    "keene.png",
+    "wyzetreats_5.22.26.png",
+    "RH-notif.png",
+    "Wyze_manpower_request5.15.26.png",
+    "outage.png",
+    "MoonCafe-7.19.26.png",
+    "Wyze_Welcome_Treats_7.20.26.png",
+    "Wyze-Manpower-July-2026.png",
+    "Wyze-Orders_Team_EatOUT.png",
+    "patrick_slidesshift.png",
+    "patrick_slideshift.png",
+    "Wyze_backfill_Aug.png",
+    "rosemarie_QA.png",
+    "pat_dispute8.11.png",
+    "pat_dispute8.12.png",
+    "wyze_promotions1.png",
+    "wyze_promotions2.png",
+    "dispute8_17.png",
+    "TopPerformersAward.png",
+    "wyze_treats_9.2.26.png",
+    "dispute_pcbiosloop.png",
+    "wyzelogo.png",
+    "backfill9.10.png",
+    "dispute9.16.png",
+    "dispute9.15.png",
+    "dispute9.18.png",
+    "wyzetreats9.29.png",
+    "RSJ.png"
+)
+
+foreach ($file in $wyzeFiles) {
+    $src = "C:\Users\patrick.carabuena\Desktop\$file"
+    if (Test-Path $src) {
+        Move-Item $src -Destination "C:\Users\patrick.carabuena\Desktop\Work\Wyze\"
+    }
+}
+
+Write-Host "Organization complete!"

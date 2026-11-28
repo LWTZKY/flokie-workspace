@@ -1,0 +1,71 @@
+---
+name: provider-integration
+description: |
+  Integrate AI providers safely: verify API compatibility, authentication methods, model availability, quotas, rate limits, timeouts, error handling, and fallback behavior. Only use genuinely free options unless explicitly approved.
+---
+
+## Integration Checklist
+
+### Before Adding a Provider
+
+1. **Verify Free Tier**
+   - Check official docs for free allowance
+   - Confirm no payment method required
+   - Verify model availability and rate limits
+   - Test with minimal request
+
+2. **API Compatibility**
+   - Confirm OpenAI-compatible or use dedicated adapter
+   - Check `/v1/models` endpoint availability
+   - Verify authentication method (Bearer, API key format)
+
+3. **Rate Limits & Timeouts**
+   - Identify RPM/RPD limits
+   - Set appropriate timeouts (`PROVIDER_TIMEOUT_<PLATFORM>`)
+   - Configure `STREAM_STALL_TIMEOUT_MS` if needed
+
+### Provider Types
+
+| Category | Examples | Integration Notes |
+|---|---|---|
+| OpenAI-compat | Groq, NVIDIA NIM, Mistral | Use `OpenAICompatProvider` |
+| Dedicated adapters | Google, Anthropic, Gemini | Use specific provider class |
+| Search only | Tavily, Exa, Firecrawl | Register but reject chat |
+| Decision only | HAL-X, AI SENSE | Use `KeylessDecisionProvider` |
+
+### Testing Commands
+
+```bash
+# Test specific provider
+npx vitest run --filter groq
+
+# Test provider adapter
+npx vitest run server/src/__tests__/providers/openai-compat.test.ts
+
+# Check provider registration
+node -e "import('./server/dist/providers/index.js').then(m => console.log([...m.getAllProviders()].map(p => p.platform)) )"
+```
+
+### Safe Testing Patterns
+
+- Use mock adapters for unit tests
+- Test with minimal payload (1 token request)
+- Verify error paths (401, 429, 500)
+- Check fallback behavior
+- Never test rate limits by flooding
+
+### Environment Variables
+
+Per-provider timeout override:
+```bash
+PROVIDER_TIMEOUT_GROQ=60000
+PROVIDER_TIMEOUT_NVIDIA=180000
+PROVIDER_TIMEOUT_OLLAMA=120000
+```
+
+### Never Assume
+
+- Model name indicates free tier
+- Provider documentation is accurate without verification
+- Rate limits are generous
+- API behavior is stable

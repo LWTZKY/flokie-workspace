@@ -1,0 +1,75 @@
+@echo off
+cd /d "%USERPROFILE%\Desktop"
+
+echo ============================================
+echo DESKTOP ORGANIZER
+echo ============================================
+echo.
+
+echo Creating category folders...
+mkdir Screenshots 2>nul
+mkdir "Work\Wyze" 2>nul
+mkdir Photos 2>nul
+mkdir Documents 2>nul
+mkdir Shortcuts 2>nul
+
+echo.
+echo Moving Screenshots (Screenshot *.png)...
+move "Screenshot *.png" "Screenshots\" 2>nul
+
+echo Moving HEIC photos (IMG_*.HEIC)...
+move "IMG_*.HEIC" "Photos\" 2>nul
+
+echo Moving HTML files (*.html)...
+move "*.html" "Documents\" 2>nul
+
+echo Moving shortcuts (*.lnk)...
+move "*.lnk" "Shortcuts\" 2>nul
+
+echo.
+echo Moving Wyze work files...
+move "Wyze-client-visit-April2026.png" "Work\Wyze\" 2>nul
+move "dispute.png" "Work\Wyze\" 2>nul
+move "NTE generator.png" "Work\Wyze\" 2>nul
+move "keene.png" "Work\Wyze\" 2>nul
+move "wyzetreats_5.22.26.png" "Work\Wyze\" 2>nul
+move "RH-notif.png" "Work\Wyze\" 2>nul
+move "Wyze_manpower_request5.15.26.png" "Work\Wyze\" 2>nul
+move "outage.png" "Work\Wyze\" 2>nul
+move "MoonCafe-7.19.26.png" "Work\Wyze\" 2>nul
+move "Wyze_Welcome_Treats_7.20.26.png" "Work\Wyze\" 2>nul
+move "Wyze-Manpower-July-2026.png" "Work\Wyze\" 2>nul
+move "Wyze-Orders_Team_EatOUT.png" "Work\Wyze\" 2>nul
+move "patrick_slidesshift.png" "Work\Wyze\" 2>nul
+move "patrick_slideshift.png" "Work\Wyze\" 2>nul
+move "Wyze_backfill_Aug.png" "Work\Wyze\" 2>nul
+move "rosemarie_QA.png" "Work\Wyze\" 2>nul
+move "pat_dispute8.11.png" "Work\Wyze\" 2>nul
+move "pat_dispute8.12.png" "Work\Wyze\" 2>nul
+move "wyze_promotions1.png" "Work\Wyze\" 2>nul
+move "wyze_promotions2.png" "Work\Wyze\" 2>nul
+move "dispute8_17.png" "Work\Wyze\" 2>nul
+move "TopPerformersAward.png" "Work\Wyze\" 2>nul
+move "wyze_treats_9.2.26.png" "Work\Wyze\" 2>nul
+move "dispute_pcbiosloop.png" "Work\Wyze\" 2>nul
+move "wyzelogo.png" "Work\Wyze\" 2>nul
+move "backfill9.10.png" "Work\Wyze\" 2>nul
+move "dispute9.16.png" "Work\Wyze\" 2>nul
+move "dispute9.15.png" "Work\Wyze\" 2>nul
+move "dispute9.18.png" "Work\Wyze\" 2>nul
+move "wyzetreats9.29.png" "Work\Wyze\" 2>nul
+move "RSJ.png" "Work\Wyze\" 2>nul
+
+echo.
+echo ============================================
+echo Organization complete!
+echo ============================================
+echo.
+echo Files organized into:
+echo   - Screenshots\      (all Screenshot *.png files)
+echo   - Work\Wyze\        (Wyze-related work images)
+echo   - Photos\           (IMG_*.HEIC photos)
+echo   - Documents\        (*.html files)
+echo   - Shortcuts\        (*.lnk shortcuts)
+echo.
+pause

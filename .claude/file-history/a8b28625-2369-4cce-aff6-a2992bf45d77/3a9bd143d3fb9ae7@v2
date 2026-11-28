@@ -1,0 +1,74 @@
+import os
+import shutil
+import glob
+
+desktop = r"C:\Users\patrick.carabuena\Desktop"
+
+# Create category folders
+folders = {
+    "Screenshots": os.path.join(desktop, "Screenshots"),
+    "Work_Wyze": os.path.join(desktop, "Work", "Wyze"),
+    "Photos": os.path.join(desktop, "Photos"),
+    "Documents": os.path.join(desktop, "Documents"),
+    "Shortcuts": os.path.join(desktop, "Shortcuts"),
+}
+
+for folder in folders.values():
+    os.makedirs(folder, exist_ok=True)
+    print(f"Created folder: {folder}")
+
+# Move all Screenshots
+screenshots = glob.glob(os.path.join(desktop, "Screenshot *.png"))
+print(f"Found {len(screenshots)} screenshots")
+for file in screenshots:
+    fname = os.path.basename(file)
+    shutil.move(file, os.path.join(folders["Screenshots"], fname))
+    print(f"Moved screenshot: {fname}")
+
+# Move HEIC photos
+heics = glob.glob(os.path.join(desktop, "IMG_*.HEIC"))
+print(f"Found {len(heics)} HEIC photos")
+for file in heics:
+    fname = os.path.basename(file)
+    shutil.move(file, os.path.join(folders["Photos"], fname))
+    print(f"Moved photo: {fname}")
+
+# Move HTML files
+htmls = glob.glob(os.path.join(desktop, "*.html"))
+print(f"Found {len(htmls)} HTML files")
+for file in htmls:
+    fname = os.path.basename(file)
+    if fname not in ["organize.py", "organize.ps1", "organize.bat", "organize2.py", "organize3.py", "organize4.py", "run_organize.bat", "doit.py", "DESKTOP_ORGANIZER.bat"]:
+        shutil.move(file, os.path.join(folders["Documents"], fname))
+        print(f"Moved document: {fname}")
+
+# Move shortcuts
+lnks = glob.glob(os.path.join(desktop, "*.lnk"))
+print(f"Found {len(lnks)} shortcuts")
+for file in lnks:
+    fname = os.path.basename(file)
+    shutil.move(file, os.path.join(folders["Shortcuts"], fname))
+    print(f"Moved shortcut: {fname}")
+
+# Wyze work files
+wyze_files = [
+    "Wyze-client-visit-April2026.png", "dispute.png", "NTE generator.png", "keene.png",
+    "wyzetreats_5.22.26.png", "RH-notif.png", "Wyze_manpower_request5.15.26.png",
+    "outage.png", "MoonCafe-7.19.26.png", "Wyze_Welcome_Treats_7.20.26.png",
+    "Wyze-Manpower-July-2026.png", "Wyze-Orders_Team_EatOUT.png",
+    "patrick_slidesshift.png", "patrick_slideshift.png", "Wyze_backfill_Aug.png",
+    "rosemarie_QA.png", "pat_dispute8.11.png", "pat_dispute8.12.png",
+    "wyze_promotions1.png", "wyze_promotions2.png", "dispute8_17.png",
+    "TopPerformersAward.png", "wyze_treats_9.2.26.png", "dispute_pcbiosloop.png",
+    "wyzelogo.png", "backfill9.10.png", "dispute9.16.png", "dispute9.15.png",
+    "dispute9.18.png", "wyzetreats9.29.png", "RSJ.png"
+]
+
+print(f"Moving {len(wyze_files)} Wyze work files")
+for fname in wyze_files:
+    src = os.path.join(desktop, fname)
+    if os.path.exists(src):
+        shutil.move(src, os.path.join(folders["Work_Wyze"], fname))
+        print(f"Moved Wyze work file: {fname}")
+
+print("Organization complete!")

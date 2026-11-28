@@ -1,0 +1,21 @@
+import os, shutil, glob
+d = r"C:\Users\patrick.carabuena\Desktop"
+for f in ["Screenshots","Photos","Documents","Shortcuts"]:
+    os.makedirs(os.path.join(d,f), exist_ok=True)
+os.makedirs(os.path.join(d,"Work","Wyze"), exist_ok=True)
+for p in glob.glob(os.path.join(d,"Screenshot *.png")):
+    shutil.move(p, os.path.join(d,"Screenshots",os.path.basename(p)))
+for p in glob.glob(os.path.join(d,"IMG_*.HEIC")):
+    shutil.move(p, os.path.join(d,"Photos",os.path.basename(p)))
+for p in glob.glob(os.path.join(d,"*.html")):
+    b=os.path.basename(p)
+    if not b.startswith("organize") and not b.startswith("doit") and not b.startswith("run_") and not b.startswith("DESKTOP"):
+        shutil.move(p, os.path.join(d,"Documents",b))
+for p in glob.glob(os.path.join(d,"*.lnk")):
+    shutil.move(p, os.path.join(d,"Shortcuts",os.path.basename(p)))
+wyze = ["Wyze-client-visit-April2026.png","dispute.png","NTE generator.png","keene.png","wyzetreats_5.22.26.png","RH-notif.png","Wyze_manpower_request5.15.26.png","outage.png","MoonCafe-7.19.26.png","Wyze_Welcome_Treats_7.20.26.png","Wyze-Manpower-July-2026.png","Wyze-Orders_Team_EatOUT.png","patrick_slidesshift.png","patrick_slideshift.png","Wyze_backfill_Aug.png","rosemarie_QA.png","pat_dispute8.11.png","pat_dispute8.12.png","wyze_promotions1.png","wyze_promotions2.png","dispute8_17.png","TopPerformersAward.png","wyze_treats_9.2.26.png","dispute_pcbiosloop.png","wyzelogo.png","backfill9.10.png","dispute9.16.png","dispute9.15.png","dispute9.18.png","wyzetreats9.29.png","RSJ.png"]
+for f in wyze:
+    s=os.path.join(d,f)
+    if os.path.exists(s):
+        shutil.move(s, os.path.join(d,"Work","Wyze",f))
+print("Done")

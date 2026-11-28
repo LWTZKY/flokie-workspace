@@ -1,0 +1,71 @@
+---
+name: qa-regression-engineering
+description: |
+  Define acceptance criteria before implementation. Use unit, integration, regression, negative, boundary, concurrency, and migration tests. Never weaken tests or claim unexecuted tests passed.
+---
+
+## Test Categories
+
+### Unit Tests
+- Test individual functions/methods in isolation
+- Use synthetic fixtures, not real API calls
+- Verify edge cases and error paths
+
+### Integration Tests
+- Test component interactions
+- Verify database operations
+- Check provider adapter behavior
+
+### Regression Tests
+- Re-run previously failed cases to prevent recurrence
+- Document known issues and expected behaviors
+
+### Negative Tests
+- Verify graceful handling of invalid inputs
+- Check error messages don't leak sensitive data
+
+### Boundary Tests
+- Test limits: buffer sizes, timeout values, rate limits
+- Verify resource constraints
+
+### Concurrency Tests
+- Test parallel operations
+- Verify race conditions handled correctly
+
+### Migration Tests
+- Test `db:migration:up` and `db:migration:down`
+- Verify roundtrip preserves data
+- Check foreign keys and indexes
+
+## Testing Commands
+
+```bash
+# Full test suite
+npm test
+
+# Specific provider
+npx vitest run --filter groq
+
+# Specific file
+npx vitest run server/src/__tests__/providers/groq.test.ts
+
+# Build verification
+npm run build
+
+# Linting
+npm run lint
+```
+
+## Verification Requirements
+
+1. **Test existence** — Test file created for new functionality
+2. **Test execution** — Run the test and observe result
+3. **Pass/fail status** — Record actual result, not assumed
+4. **Target runtime** — Verify behavior in actual runtime environment
+
+## Never Do
+
+- Weaken tests to make them pass
+- Suppress failure output
+- Claim tests passed without running them
+- Use `any` or `unknown` to bypass type checking

@@ -1,0 +1,56 @@
+import os
+import shutil
+
+desktop = r"C:\Users\patrick.carabuena\Desktop"
+
+# Create category folders
+folders = {
+    "Screenshots": os.path.join(desktop, "Screenshots"),
+    "Work_Wyze": os.path.join(desktop, "Work", "Wyze"),
+    "Photos": os.path.join(desktop, "Photos"),
+    "Documents": os.path.join(desktop, "Documents"),
+    "Shortcuts": os.path.join(desktop, "Shortcuts"),
+}
+
+for folder in folders.values():
+    os.makedirs(folder, exist_ok=True)
+
+# Get all files on desktop
+files = os.listdir(desktop)
+
+# Categorize and move files
+for file in files:
+    src = os.path.join(desktop, file)
+    if not os.path.isfile(src):
+        continue
+
+    # Skip the script itself and desktop.ini
+    if file in ["organize.py", "organize.ps1", "organize.bat", "desktop.ini"]:
+        continue
+
+    # Screenshots
+    if file.startswith("Screenshot ") and file.endswith(".png"):
+        shutil.move(src, os.path.join(folders["Screenshots"], file))
+        print(f"Moved screenshot: {file}")
+
+    # HEIC photos
+    elif file.startswith("IMG_") and file.endswith(".HEIC"):
+        shutil.move(src, os.path.join(folders["Photos"], file))
+        print(f"Moved photo: {file}")
+
+    # HTML files
+    elif file.endswith(".html"):
+        shutil.move(src, os.path.join(folders["Documents"], file))
+        print(f"Moved document: {file}")
+
+    # Shortcuts
+    elif file.endswith(".lnk"):
+        shutil.move(src, os.path.join(folders["Shortcuts"], file))
+        print(f"Moved shortcut: {file}")
+
+    # Wyze work files
+    elif any(keyword in file.lower() for keyword in ["wyze", "dispute", "wyzetreats", "manpower", "backfill", "promotion", "rosemarie", "pat_dispute", "wyzelogo", "topperformer", "keene", "mooncafe", "outage", "rh-notif", "nte", "slide", "rsj"]) or file in ["dispute.png", "keene.png", "outage.png", "RSJ.png"]:
+        shutil.move(src, os.path.join(folders["Work_Wyze"], file))
+        print(f"Moved Wyze work file: {file}")
+
+print("Organization complete!")

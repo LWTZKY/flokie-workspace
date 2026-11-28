@@ -1,0 +1,70 @@
+---
+name: performance-reliability
+description: |
+  Assess concurrency, cancellation, timeouts, resource limits, retries, idempotency, memory use, and failure recovery. Prevent unbounded execution, uncontrolled retries, and resource exhaustion.
+---
+
+## Assessment Areas
+
+### Concurrency Control
+- Test parallel operations
+- Verify resource isolation
+- Check for race conditions
+- Confirm proper locking mechanisms
+
+### Cancellation & Timeouts
+- Implement per-request timeouts
+- Support AbortSignal for client disconnect
+- Configure appropriate timeout budgets:
+  - Chat: 15s default (60s for reasoning models)
+  - NVIDIA NIM: 180s for cold starts
+  - Ollama/custom: 120s
+
+### Resource Limits
+- Set context window bounds (default 200K tokens)
+- Configure output caps
+- Implement token budget checks
+
+### Retry Logic
+- Avoid unbounded retries
+- Use exponential backoff
+- Respect Retry-After headers
+- Set maximum retry count
+
+### Idempotency
+- Support `x-idempotency-key` for safe retries
+- Verify idempotency keys are hashed before storage
+
+## Configuration Patterns
+
+```yaml
+# Timeout configuration
+PROVIDER_TIMEOUT_GROQ=60000
+PROVIDER_TIMEOUT_NVIDIA=180000
+PROVIDER_TIMEOUT_NIM_REASONING=300000
+
+# Stream stall watchdog
+PROVIDER_STREAM_STALL_TIMEOUT_MS=90000
+PROVIDER_STREAM_STALL_TIMEOUT_NVIDIA=180000
+
+# Request body limits
+REQUEST_BODY_LIMIT_MB=25
+```
+
+## Testing Commands
+
+```bash
+# Check timeout configurations
+env | grep PROVIDER_TIMEOUT
+
+# Monitor memory during load tests
+node --inspect -e "require('./server/src/index.ts')" &
+```
+
+## Red Flags
+
+- Unlimited retries
+- Unbounded memory allocation
+- No timeout on long operations
+- Resource exhaustion under load
+- Missing cancellation support

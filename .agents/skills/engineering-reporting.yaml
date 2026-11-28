@@ -1,0 +1,98 @@
+---
+name: engineering-reporting
+description: |
+  Create timestamped engineering reports in docs/agent-runs/. Include objective, repository state, architecture decisions, findings, files changed, commands, results, security assessment, and next steps. Never overwrite previous reports or include secrets.
+---
+
+## Report Location
+
+Every task must create a new file:
+
+```
+docs/agent-runs/YYYYMMDD_HHMMSS_TASK_NAME.md
+```
+
+## Required Sections
+
+### 1. Objective and Acceptance Criteria
+- Clear statement of what was to be accomplished
+- Specific, measurable acceptance criteria
+
+### 2. Initial Repository and Git State
+- Branch name and latest commit
+- Staged changes (git diff --cached)
+- Unstaged changes (git diff)
+- Untracked files
+
+### 3. Architecture Decisions Followed
+- Reference approved D1-D13 decisions
+- Note any deviations and why
+
+### 4. Findings and Root Causes
+- Actual observed behavior
+- Diagnosis steps taken
+- Evidence from code/logs/tests
+
+### 5. Files Created or Modified
+- Complete file paths
+- Change type (created, modified, deleted)
+- Brief justification for each change
+
+### 6. Exact Commands Executed
+- Shell commands with arguments
+- Options and flags used
+- Working directory
+
+### 7. Actual Results
+- Pass/fail status (not assumed)
+- Output snippets (sanitized)
+- Error messages observed
+- Timing information
+
+### 8. Security and Regression Assessment
+- Credential exposure check
+- Secret redaction verification
+- Regression test results
+- Impact on existing functionality
+
+### 9. Remaining Risks and Blockers
+- Unaddressed issues
+- Dependencies on external factors
+- Known limitations
+
+### 10. Implementation Status
+- Development: incomplete/pending/complete
+- Testing: not run/skipped/passed/failed
+- Verification: pending/complete
+- Security: pending/verified
+- Documentation: pending/complete
+
+### 11. Commit, Push, and Deployment Status
+- **Never auto-commit**
+- Never auto-push
+- Never auto-deploy
+- No production migrations
+
+### 12. Recommended Next Step
+- Specific action for user
+- Any remaining work
+- Verification needed
+
+## Prohibited Content
+
+- NO API keys, tokens, credentials
+- NO private database values
+- NO `.env` file contents
+- NO unredacted logs with secrets
+
+## Terminal Output Template
+
+```
+[PATH] docs/agent-runs/YYYYMMDD_HHMMSS_TASK_NAME.md
+
+Status: COMPLETE
+Validation: All 8 skills created, AGENTS.md verified
+Tests: Read-only verification passed
+Blockers: None
+Next: Start implementation using 9-step workflow
+```

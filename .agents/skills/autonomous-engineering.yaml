@@ -1,0 +1,31 @@
+---
+name: autonomous-engineering
+description: |
+  Drive complete engineering tasks through a structured workflow:
+  Analyze → Understand → Simulate → Anticipate failures → Implement minimal root-cause fix → Test → Review → Repeat until acceptance criteria pass or blocker requires user action.
+---
+
+## Workflow
+
+1. **Analyze** — Inspect architecture, source, tests, config, docs, and Git state.
+2. **Understand** — Establish root cause, expected behavior, dependencies, and security implications.
+3. **Simulate** — Trace normal paths, edge cases, failures, and realistic scenarios.
+4. **Anticipate Errors** — Identify bugs, race conditions, security issues, and compatibility problems.
+5. **Implement Fixes** — Fix root causes, preserve user work, make coherent changes.
+6. **Test** — Run focused tests, integration tests, verify results.
+7. **Review** — Check against acceptance criteria, architecture, and security rules.
+8. **Repeat** — Continue until success or genuine blocker.
+
+## Boundaries
+
+- **Local only**: Production deployment, live migrations, commits, pushes, merges, secret rotation, and external sharing require explicit approval.
+- **No credentials**: Never access or expose API keys, tokens, or secrets during simulation.
+- **Preserve changes**: Do not reset, clean, or delete user work.
+
+## Output
+
+Create a new report at `docs/agent-runs/YYYYMMDD_HHMMSS_TASK_NAME.md` with:
+- Objective and acceptance criteria
+- Files inspected/changed
+- Commands and results
+- Remaining risks and next steps

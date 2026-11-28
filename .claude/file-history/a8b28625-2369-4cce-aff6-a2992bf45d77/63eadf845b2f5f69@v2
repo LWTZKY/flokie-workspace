@@ -1,0 +1,3 @@
+@echo off
+python C:\Users\patrick.carabuena\Desktop\organize3.py
+pause

@@ -1,0 +1,41 @@
+---
+name: architecture-compliance
+description: |
+  Check proposed and existing implementation against approved architecture decisions (D1-D13), repository conventions, phase gates, and documented patterns.
+---
+
+## Reference Documents
+
+- `AGENTS.md` — Main agent instructions
+- `docs/reviews/FLOKIE_PHASE45_5A_FINAL_AMENDMENT_V4.md` — Approved D1-D13 decisions
+- `.github/agents/apillm-pat.agent.md` — Primary agent project guidance
+- `CONTRIBUTING.md` — Contribution rules
+
+## Check Required Before Any Change
+
+1. **Database Migrations** — Verify ordering and registration in `server/src/db/migrate/defaults.ts`
+2. **Provider Configuration** — Never modify keys; verify encrypted storage at `server/data/freeapi.db`
+3. **Security Boundaries** — Confirm no deployment without approval; no secrets in code
+4. **Phase Gates** — Phase 5A requires DNS-pinning tests; Phase 5C requires isolation boundary
+5. **Foreign Keys** — Verify parent-child relationships and CASCADE/SET NULL behavior
+
+## D1-D13 Key Points
+
+- **D1**: `projects.owner_user_id` → `users(id)` RESTRICT
+- **D2**: `project_id` column added to child tables
+- **D3**: Global connector registration with project-scoped activation
+- **D4**: Dedicated `security_audit` table (append-only, 90-day retention)
+- **D5**: 90 days retention for security audit
+- **D6**: Conversation-to-project backfill
+- **D7**: Project document structure (kind, 200KB body)
+- **D8**: Decision record approval workflow (operator-only)
+- **D9**: Context retrieval limits (32KB, 20 turns, 30 tools)
+- **D10**: Untrusted metadata handling (labeled block, no policy override)
+- **D11**: Connector soft-delete + 30-day purge
+- **D12**: Credential storage using existing `crypto.ts`
+- **D13**: Metadata discovery bounds (100 tools, 256KB schema, 4KB strings)
+
+## Blockers (Never Ignore)
+
+- **DNS pinning test (P1)**: Must pass before connector discovery
+- **Phase 5C**: Blocked until execution-isolation boundary exists on Render Free

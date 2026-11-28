@@ -1,0 +1,59 @@
+{
+  "firstStartTime": "2026-11-26T23:11:30.688Z",
+  "firstStartVersion": "2.1.331",
+  "machineID": "1558fa65109764483d864e49b90230b25f2bce377a9c8d84a0b09cd93d827427",
+  "opusProMigrationComplete": true,
+  "seenNotifications": {},
+  "hasResetAutoModeOptInForDefaultOffer": true,
+  "migrationVersion": 15,
+  "userID": "41465271a7a71680c1e59a4c9c036670fd35c64d2a0d82f2496167787e874121",
+  "pluginUsage": {
+    "anthropic-skills@inline": {
+      "usageCount": 0,
+      "lastUsedAt": 1795734691120,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-sec-default@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1795734691120,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-agents-md@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1795734691120,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-privacy@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1795734691120,
+      "lastUsedNumStartups": 0
+    },
+    "cc-plugin-plugin-authoring@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1795734691120,
+      "lastUsedNumStartups": 0
+    }
+  },
+  "projects": {
+    "C:/Users/patrick.carabuena/AppData/Local/Claude-3p/scratch-workspaces/68f8b637-2b05-4f59-9401-f38362628a56/00000000-0000-4000-8000-000000000001/scratch-2026-11-26-ca6e1e": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": true,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false
+    },
+    "C:/Users/patrick.carabuena/Desktop": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": true,
+      "projectOnboardingSeenCount": 0,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false
+    }
+  },
+  "autoModeClassifierBillingNoticeAcknowledgedAt": 1795736152312
+}

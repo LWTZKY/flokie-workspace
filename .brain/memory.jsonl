@@ -1,0 +1,4 @@
+{"type":"entity","name":"Team Scheduling & Attendance","entityType":"work-category","observations":["Operational domain for shifts, leave, attendance, coverage. Requires PII-free sanitized ID tracking."]}
+{"type":"entity","name":"HR & Administrative Support","entityType":"work-category","observations":["Operational domain for onboarding, offboarding, equipment, policy inquiries. Requires strict PII redaction."]}
+{"type":"entity","name":"Performance & Productivity Tracking","entityType":"work-category","observations":["Operational domain for SLA, metrics, throughput, operational reporting. Uses aggregated anonymized data."]}
+{"type":"entity","name":"Training & Budgeting","entityType":"work-category","observations":["Operational domain for training certification, skills tracking, resource allocation, budget forecasting. No financial PII."]}

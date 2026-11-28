@@ -1,0 +1,55 @@
+---
+name: security-engineering
+description: |
+  Apply security principles: least privilege, deny-by-default, input validation, SSRF protection, DNS pinning, TLS hostname verification, redirect validation, secret redaction, encryption, auditability, and prompt-injection resistance.
+---
+
+## Core Principles
+
+### Secrets Management
+- Never print API keys, tokens, credentials, or private database values
+- Provider keys stored encrypted in `server/data/freeapi.db` with AES-256-GCM
+- Use `maskKey()` and `redactSecrets()` patterns for any key material
+- Treat credential exposure as a security incident
+
+### Authorization
+- Enforce deny-by-default for all actions
+- Check `project.owner_user_id === req.user.userId` before allowing project modifications
+- API routes require unified key or dashboard session
+
+### SSRF Protection
+- Validate all inbound URLs against SSRF guard
+- Block cloud metadata (169.254.169.254, metadata.google.internal)
+- Block link-local and private ranges when `FREEAPI_BLOCK_PRIVATE_PROVIDER_URLS` set
+- Preserve localhost for local Ollama/lmstudio
+
+### DNS Pinning (Mandatory for Phase 5A)
+Before connector discovery can be enabled, ALL tests must pass:
+- DNS rebinding: Mock DNS returns public IP at validation, metadata IP at connect → connection MUST fail
+- TLS hostname verification: Valid cert for `evil.com` but pinned to `api.example.com` → connection MUST fail
+- Redirect rejection: 302 to metadata address → MUST reject with explicit error
+- IPv6 dual-stack: AAAA record for metadata → MUST reject
+- Connection pooling: Sequential calls → MUST use pinned lookup each time
+- SNI preservation: `servername: originalHostname` must be used for SNI
+
+### TLS & Certificate Validation
+- Always use `servername` for SNI preservation
+- Reject invalid certificate chains
+- Validate hostnames match expected values
+
+### Audit & Logging
+- Use dedicated `security_audit` table (append-only, 90-day retention)
+- Never UPDATE or DELETE audit records
+- Redact sensitive fields: `encrypted_credential`, `iv`, `auth_tag`, `api-key`, `token`, `password`
+- Write failures are logged but never thrown
+
+## Testing Commands
+
+```bash
+# Verify no secrets in output
+grep -r "sk-" cli/src/ server/src/ --include="*.ts" --include="*.json" 2>/dev/null || echo "No exposed keys found"
+
+# Check database is not world-readable
+ls -la server/data/freeapi.db
+# Expected: -rw------- (owner only)
+```
