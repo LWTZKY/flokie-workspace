@@ -6,8 +6,16 @@
 .claude/projects/
 **/*.key
 
-# Local settings (user-specific configuration)
+# Local settings (user-specific configuration with credentials)
+settings.json
 .claude/settings.local.json
+
+# Personal identifiers
+.claude.json
+
+# Backup files
+*.backup.*
+*.bak
 
 # OS-specific files
 .DS_Store
