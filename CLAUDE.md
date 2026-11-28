@@ -8,6 +8,21 @@ Automation hub on Windows (PowerShell) using third-party inference.
 - **Non-destructive only:** Do NOT delete, overwrite, move, or wipe any existing files or folders. Only create missing files or append/update files inside `C:\Users\patrick.carabuena\Desktop\Claude`.
 - **No system or global edits:** Do NOT modify `C:\Users\patrick.carabuena\.claude\settings.json`, Windows registry, environment variables, or any files outside `C:\Users\patrick.carabuena\Desktop\Claude` (read-only inspection of `~\.claude\plugins\` is allowed).
 
+## Core Rules
+### Budget & Cost Discipline
+- **$20/month hard cap** across all tools — $0 recurring preferred; no uncapped pay-as-you-go billing.
+
+### Company PC & Privacy Boundaries
+- Never store/send raw employee PII, medical data, passwords, API keys, or confidential company/client data on free/third-party endpoints or in `.brain/`.
+- Keep personal side-hustle runs and client/affiliate assets off the company computer.
+
+### 2nd Brain & Memory
+- Check `.brain/INDEX.md` first for recurring context — it's the master map with tables for each folder.
+- Use `/brain-curator` for sanitized notes; use `memory` MCP (backed by `.brain/memory.jsonl`) for durable facts.
+
+### Verification & Scope
+- State exact verification steps (dry-runs, JSON checks, Playwright/browser checks, or sample outputs) for every build or script.
+
 ## Model Routing (3-tier freellmapi)
 - **Opus (nvidia-nemotron)** — Complex planning, architecture, and hard debugging
 - **Sonnet (laguna)** — Default for implementation, scripting, and Playwright automations
@@ -63,3 +78,6 @@ Roadmap/
 - **`/brain-curator`** skill (`.claude/skills/brain-curator/SKILL.md`) — three modes: capture, recall, tidy
 - **`researcher` subagent** (Haiku) — delegate deep `.brain/` searches
 - **`code-reviewer` subagent** (Haiku) — verify brain-curator skill, INDEX.md, CLAUDE.md changes
+
+## Doctor / Prompt Audit
+- Run `/doctor` or `/doctor prompt-audit` if available (or delegate to `code-reviewer` on Haiku) to check for stale paths, contradictions, or bloat.
